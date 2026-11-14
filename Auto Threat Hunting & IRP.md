@@ -288,7 +288,65 @@ ________
 
 Implemented PowerShell exception handling using try, catch, and -ErrorAction Stop to manage unsuccessful process queries. Demonstrated how security automation scripts can detect execution failures and provide informative warnings rather than silently ignoring errors.
 
-Exercise 1.4.4 — Combining functions and error handling
+**Exercise 1.4.4 — Combining Functions and Error Handling**
+
+**Screenshot #4 — Reusable Process Investigation**
+_____
+
+<img width="896" height="248" alt="Screenshot 2026-11-14 at 1 46 18 PM" src="https://github.com/user-attachments/assets/de7599f5-6421-42fb-86d4-29859f1bc1b1" />
+
+_____
+
+<img width="1103" height="97" alt="Screenshot 2026-11-14 at 1 46 54 PM" src="https://github.com/user-attachments/assets/cde954e4-545b-4901-b0de-a8d958d0d413" />
+
+_____
+
+<img width="689" height="195" alt="Screenshot 2026-11-14 at 1 47 17 PM" src="https://github.com/user-attachments/assets/e55c6669-2a69-410f-bcde-a81814444e47" />
+
+______
+
+Developed a reusable PowerShell process investigation function incorporating parameterized queries, property selection, and exception handling. Tested both successful and unsuccessful process queries to demonstrate improved reliability and error reporting during automated endpoint investigations.
+
+_____
+
+**Challenge #4 — Process Status Checker**
+
+Scenario: A SOC analyst wants a reusable PowerShell function that checks whether a specified process is running on a Windows endpoint.
+
+The Function Must:
+1. Accept a process name through a parameter called $Name.
+2. Use Get-Process to query the process.
+3. Implement try and catch for error handling.
+4. Use -ErrorAction Stop.
+5. Display a message when the process is found.
+6. Display a warning when the query cannot retrieve the process.
+
+<img width="998" height="237" alt="Screenshot 2026-11-14 at 1 43 35 PM" src="https://github.com/user-attachments/assets/13f6f9ed-fc0c-44bd-be39-1e1745bda286" />
+
+_____
+
+<img width="684" height="165" alt="Screenshot 2026-11-14 at 1 43 52 PM" src="https://github.com/user-attachments/assets/ba5cd1e8-e6b1-48c7-8fc6-36b65a2d2a35" />
+_____
+
+<img width="1011" height="64" alt="Screenshot 2026-11-14 at 1 44 10 PM" src="https://github.com/user-attachments/assets/2a128539-f284-422d-a8c9-6b8564066679" />
+
+____
+
+
+This distinction matters because not finding evidence is different from failing to collect evidence.
+
+For example, you wouldn't want your incident report to claim that a suspicious process wasn't running if your investigation script actually failed to retrieve the process information.
+
+______
+
+**LESSON 1.5 — WINDOWS EVENT COLLECTOR**
+
+**Objective:** Develop a functional PowerShell-based endpoint evidence collection tool capable of retrieving running process information, examining active network connections, collecting Windows Security events, and exporting investigation data into organized files.
+
+The tool will incorporate functions, variables, conditional statements, pipelines, and exception handling to establish a foundation for automated threat hunting and incident response.
 
 
 
+<img width="837" height="328" alt="Screenshot 2026-11-14 at 5 04 58 PM" src="https://github.com/user-attachments/assets/983a739f-c63a-4134-a0b2-ddab5b196ecc" />
+
+Established a dedicated PowerShell evidence collection workspace using dynamic Windows user paths and timestamp-based directories. This configuration organizes investigation artifacts and supports repeatable evidence collection without overwriting previous collection runs.
