@@ -345,8 +345,29 @@ ______
 
 The tool will incorporate functions, variables, conditional statements, pipelines, and exception handling to establish a foundation for automated threat hunting and incident response.
 
+______
 
+**GitHub Screenshot #1 — Project Initialization**
 
 <img width="837" height="328" alt="Screenshot 2026-11-14 at 5 04 58 PM" src="https://github.com/user-attachments/assets/983a739f-c63a-4134-a0b2-ddab5b196ecc" />
 
+_____
+
+<img width="968" height="67" alt="Screenshot 2026-11-14 at 5 05 35 PM" src="https://github.com/user-attachments/assets/34d62a1e-c0a7-4750-befe-433e81e0794d" />
+
+______
+
+
 Established a dedicated PowerShell evidence collection workspace using dynamic Windows user paths and timestamp-based directories. This configuration organizes investigation artifacts and supports repeatable evidence collection without overwriting previous collection runs.
+
+_____
+
+
+**Function Parameter Troubleshooting**
+
+
+<img width="1014" height="558" alt="Screenshot 2026-11-14 at 6 11 29 PM" src="https://github.com/user-attachments/assets/6ce7f628-3791-42fc-9419-396c287dba59" />
+
+Identified and resolved an empty parameter issue within the PowerShell evidence collection function. Corrected the evidence directory variable assignment and validated successful CSV and JSON exports, demonstrating practical troubleshooting of function parameters and file path management.
+
+
