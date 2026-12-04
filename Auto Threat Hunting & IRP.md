@@ -371,3 +371,39 @@ _____
 Identified and resolved an empty parameter issue within the PowerShell evidence collection function. Corrected the evidence directory variable assignment and validated successful CSV and JSON exports, demonstrating practical troubleshooting of function parameters and file path management.
 
 
+**GitHub Screenshot #2: CSV evidence verification**
+
+
+<img width="1049" height="301" alt="Screenshot 2026-12-03 at 2 48 50 PM" src="https://github.com/user-attachments/assets/95cbdd8d-fd21-4bc9-9d59-9e34cda79dca" />
+
+_________
+
+**GitHub Screenshot #3: JSON evidence verification**
+
+________
+
+<img width="1118" height="327" alt="Screenshot 2026-12-03 at 2 57 07 PM" src="https://github.com/user-attachments/assets/5c17a406-ca7f-43ea-a54f-a03db12e79ba" />
+
+_______
+
+**GitHub Screenshot #4: Saved investigation script**
+
+_______
+
+<img width="1256" height="688" alt="Screenshot 2026-12-03 at 2 59 21 PM" src="https://github.com/user-attachments/assets/e65e5935-46df-4dff-a18d-aa99419f8d16" />
+
+______
+
+
+**GitHub Screenshot #4: Network Function Implementation**
+
+
+Implemented a PowerShell function to retrieve established TCP connections, select network properties and owning process IDs, and export the information into CSV format using conditional logic and error handling.
+
+<img width="1104" height="187" alt="Screenshot 2026-12-04 at 10 58 43 AM" src="https://github.com/user-attachments/assets/26692f6b-0179-4eed-b795-973f3fad9949" />
+
+
+<img width="701" height="485" alt="Screenshot 2026-12-04 at 11 22 39 AM" src="https://github.com/user-attachments/assets/a9ed8610-7276-4ec2-b46c-7481e4151cb4" />
+
+
+
