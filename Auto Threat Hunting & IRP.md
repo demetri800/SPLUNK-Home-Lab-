@@ -370,6 +370,7 @@ _____
 
 Identified and resolved an empty parameter issue within the PowerShell evidence collection function. Corrected the evidence directory variable assignment and validated successful CSV and JSON exports, demonstrating practical troubleshooting of function parameters and file path management.
 
+______
 
 **GitHub Screenshot #2: CSV evidence verification**
 
@@ -395,15 +396,50 @@ _______
 ______
 
 
-**GitHub Screenshot #4: Network Function Implementation**
+**GitHub Screenshot #5: Network Function Implementation**
 
 
 Implemented a PowerShell function to retrieve established TCP connections, select network properties and owning process IDs, and export the information into CSV format using conditional logic and error handling.
 
 <img width="1104" height="187" alt="Screenshot 2026-12-04 at 10 58 43 AM" src="https://github.com/user-attachments/assets/26692f6b-0179-4eed-b795-973f3fad9949" />
 
+_______
+
 
 <img width="701" height="485" alt="Screenshot 2026-12-04 at 11 22 39 AM" src="https://github.com/user-attachments/assets/a9ed8610-7276-4ec2-b46c-7481e4151cb4" />
+
+______
+
+The purpose of these functions is to automatically collect evidence from the Windows 11 VM during a cybersecurity investigation.
+
+Instead of manually running several PowerShell commands every time I investigate, I built one script called Collect-EndpointEvidence.ps1 that can perform those tasks for me.
+
+There are two functions:
+1. Save-ProcessEvidence — Investigates running Windows processes.
+2. Save-NetworkEvidence — Investigates active TCP network connections.
+
+These functions are correlated by process IDs this determines which processes may be associated with network connections.
+
+________
+
+
+
+<img width="958" height="472" alt="Screenshot 2026-12-09 at 11 52 22 AM" src="https://github.com/user-attachments/assets/21674cc1-f860-46f9-a551-70f92fdf9003" />
+
+
+_________
+
+
+
+Imported and inspected network evidence collected through a custom PowerShell function, verifying established TCP connections, endpoint addresses, ports, and owning process IDs.
+
+
+<img width="947" height="245" alt="Screenshot 2026-12-09 at 12 57 28 PM" src="https://github.com/user-attachments/assets/34d05c4d-09c5-4561-b578-153836d2d80b" />
+
+_______
+
+
+
 
 
 
