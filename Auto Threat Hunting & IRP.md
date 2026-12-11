@@ -405,10 +405,7 @@ Implemented a PowerShell function to retrieve established TCP connections, selec
 
 _______
 
-
-<img width="701" height="485" alt="Screenshot 2026-12-04 at 11 22 39 AM" src="https://github.com/user-attachments/assets/a9ed8610-7276-4ec2-b46c-7481e4151cb4" />
-
-______
+**GitHub Screenshot #6: Endpoint Evidence Script**
 
 The purpose of these functions is to automatically collect evidence from the Windows 11 VM during a cybersecurity investigation.
 
@@ -420,7 +417,11 @@ There are two functions:
 
 These functions are correlated by process IDs this determines which processes may be associated with network connections.
 
-________
+
+
+<img width="701" height="485" alt="Screenshot 2026-12-04 at 11 22 39 AM" src="https://github.com/user-attachments/assets/a9ed8610-7276-4ec2-b46c-7481e4151cb4" />
+
+______
 
 
 
@@ -438,6 +439,11 @@ Imported and inspected network evidence collected through a custom PowerShell fu
 
 _______
 
+
+<img width="983" height="221" alt="Screenshot 2026-12-10 at 8 38 41 AM" src="https://github.com/user-attachments/assets/def9f9d0-43b9-4fde-9f9d-6a486753b961" />
+
+
+______
 
 
 
