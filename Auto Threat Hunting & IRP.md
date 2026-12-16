@@ -445,7 +445,58 @@ _______
 
 ______
 
-Error and TroubleShooting: 
+**ERROR AND TROUBLESHOOTING:**
+
+
+1. Objective
+
+Develop a PowerShell investigation script that imports saved TCP network connection records, identifies the processes associated with their recorded PIDs, and produces a structured correlation report containing:
+
+Remote IP address
+
+Remote port
+
+Process ID (PID)
+
+Process name
+
+2. Problems Encountered
+
+Issue 1 — Null process ID
+
+The script initially returned:
+
+<img width="1000" height="555" alt="Screenshot 2026-12-16 at 10 20 38 AM" src="https://github.com/user-attachments/assets/32c0a2d0-2653-4186-a0e4-3f8a77931284" />
+
+
+Cannot bind argument to parameter 'Id' because it is null.
+
+This indicated that Get-Process was receiving a null value for its -Id parameter during some executions.
+
+Issue 2 — Incorrect process names
+
+An early correlation report displayed Idle for several nonzero PIDs. Direct process lookups returned different process names, demonstrating that the report was inaccurate.
+
+<img width="993" height="471" alt="Screenshot 2026-12-16 at 10 50 30 AM" src="https://github.com/user-attachments/assets/ef32aff1-f282-467a-88a3-a3ee33fa9bc9" />
+
+
+Issue 3 — Missing report rows
+
+A later execution produced only one correlation row, despite the saved network evidence containing four records.
+
+<img width="940" height="383" alt="Screenshot 2026-12-16 at 11 18 57 AM" src="https://github.com/user-attachments/assets/28008869-4d20-4da4-81dc-a018f90d8711" />
+
+
+
+Issue 4 — Unexpected variable contents
+
+$connections.Count produced no output, while Get-Variable confirmed that $connections existed and appeared to contain a single network connection object.
+
+<img width="996" height="135" alt="Screenshot 2026-12-16 at 11 24 46 AM" src="https://github.com/user-attachments/assets/e670008e-0891-4c82-840f-d3a30b34e3af" />
+
+
+
+
 
 
 
