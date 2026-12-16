@@ -448,7 +448,7 @@ ______
 **ERROR AND TROUBLESHOOTING:**
 
 
-1. Objective
+**1. Objective**
 
 Develop a PowerShell investigation script that imports saved TCP network connection records, identifies the processes associated with their recorded PIDs, and produces a structured correlation report containing:
 
@@ -460,7 +460,7 @@ Process ID (PID)
 
 Process name
 
-2. Problems Encountered
+**2. Problems Encountered**
 
 Issue 1 — Null process ID
 
@@ -473,14 +473,14 @@ Cannot bind argument to parameter 'Id' because it is null.
 
 This indicated that Get-Process was receiving a null value for its -Id parameter during some executions.
 
-Issue 2 — Incorrect process names
+**Issue 2 — Incorrect process names**
 
 An early correlation report displayed Idle for several nonzero PIDs. Direct process lookups returned different process names, demonstrating that the report was inaccurate.
 
 <img width="993" height="471" alt="Screenshot 2026-12-16 at 10 50 30 AM" src="https://github.com/user-attachments/assets/ef32aff1-f282-467a-88a3-a3ee33fa9bc9" />
 
 
-Issue 3 — Missing report rows
+**Issue 3 — Missing report rows**
 
 A later execution produced only one correlation row, despite the saved network evidence containing four records.
 
@@ -488,18 +488,28 @@ A later execution produced only one correlation row, despite the saved network e
 
 
 
-Issue 4 — Unexpected variable contents
+**Issue 4 — Unexpected variable contents**
 
 $connections.Count produced no output, while Get-Variable confirmed that $connections existed and appeared to contain a single network connection object.
 
 <img width="996" height="135" alt="Screenshot 2026-12-16 at 11 24 46 AM" src="https://github.com/user-attachments/assets/e670008e-0891-4c82-840f-d3a30b34e3af" />
 
+**Solution:**
+
+1. Examined the Get-Process -Id error
+Process lookup was receiving a null value.
 
 
 
 
+2. Selected RemoteAddress and OwningProcess from the imported records: Four records had populated PIDs.
+
+<img width="992" height="189" alt="Screenshot 2026-12-16 at 11 30 33 AM" src="https://github.com/user-attachments/assets/9ec18a99-66a6-445d-9f38-42acf3c19ab0" />
 
 
+3. Used ForEach-Object to display each IP/PID pair: Confirmed that PID properties were accessible in the test loop.
 
+<img width="770" height="147" alt="Screenshot 2026-12-16 at 11 32 17 AM" src="https://github.com/user-attachments/assets/0bf949d5-72d7-4d7e-80a2-ad55c5d583c5" />
 
+4. 
 
