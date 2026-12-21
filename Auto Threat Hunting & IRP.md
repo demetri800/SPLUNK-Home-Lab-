@@ -460,6 +460,8 @@ Process ID (PID)
 
 Process name
 
+_______
+
 **2. Problems Encountered**
 
 Issue 1 — Null process ID
@@ -473,11 +475,15 @@ Cannot bind argument to parameter 'Id' because it is null.
 
 This indicated that Get-Process was receiving a null value for its -Id parameter during some executions.
 
+_________
+
 **Issue 2 — Incorrect process names**
 
 An early correlation report displayed Idle for several nonzero PIDs. Direct process lookups returned different process names, demonstrating that the report was inaccurate.
 
 <img width="993" height="471" alt="Screenshot 2026-12-16 at 10 50 30 AM" src="https://github.com/user-attachments/assets/ef32aff1-f282-467a-88a3-a3ee33fa9bc9" />
+
+_________
 
 
 **Issue 3 — Missing report rows**
@@ -486,7 +492,7 @@ A later execution produced only one correlation row, despite the saved network e
 
 <img width="940" height="383" alt="Screenshot 2026-12-16 at 11 18 57 AM" src="https://github.com/user-attachments/assets/28008869-4d20-4da4-81dc-a018f90d8711" />
 
-
+________
 
 **Issue 4 — Unexpected variable contents**
 
@@ -494,22 +500,130 @@ $connections.Count produced no output, while Get-Variable confirmed that $connec
 
 <img width="996" height="135" alt="Screenshot 2026-12-16 at 11 24 46 AM" src="https://github.com/user-attachments/assets/e670008e-0891-4c82-840f-d3a30b34e3af" />
 
+______
+
 **Solution:**
 
 1. Examined the Get-Process -Id error
 Process lookup was receiving a null value.
 
+______
 
 
-
-2. Selected RemoteAddress and OwningProcess from the imported records: Four records had populated PIDs.
+3. Selected RemoteAddress and OwningProcess from the imported records: Four records had populated PIDs.
 
 <img width="992" height="189" alt="Screenshot 2026-12-16 at 11 30 33 AM" src="https://github.com/user-attachments/assets/9ec18a99-66a6-445d-9f38-42acf3c19ab0" />
+
+_______
 
 
 3. Used ForEach-Object to display each IP/PID pair: Confirmed that PID properties were accessible in the test loop.
 
 <img width="770" height="147" alt="Screenshot 2026-12-16 at 11 32 17 AM" src="https://github.com/user-attachments/assets/0bf949d5-72d7-4d7e-80a2-ad55c5d583c5" />
 
-4. 
+______
+
+4. Queried specific PIDs directly with Get-Process: Verified that the earlier Idle output was incorrect.
+
+<img width="979" height="149" alt="Screenshot 2026-12-16 at 12 53 33 PM" src="https://github.com/user-attachments/assets/0900f347-f7bd-4e89-9538-1cf1b84c059b" />
+
+______
+
+5. Inspected $connections.Count and Get-Variable: The variable appeared to hold only one record.
+
+<img width="1008" height="145" alt="Screenshot 2026-12-16 at 12 55 42 PM" src="https://github.com/user-attachments/assets/c38a95d8-999a-46f0-9dde-2dd57fc82784" />
+
+6. Reimported the CSV using @(Import-Csv ...): Restored an array containing four connection records.
+
+<img width="1013" height="57" alt="Screenshot 2026-12-16 at 12 56 34 PM" src="https://github.com/user-attachments/assets/f360956f-6282-48e6-a75a-02e5aed1ba70" />
+
+______
+
+8. Used separate variables for network and process objects: Made the correlation logic clearer and easier to troubleshoot: Made the correlation logic clearer and easier to troubleshoot. Executed the completed correlation script. Produced four correctly structured report rows.
+
+<img width="995" height="527" alt="Screenshot 2026-12-16 at 1 12 41 PM" src="https://github.com/user-attachments/assets/b1af8617-fe2b-42ba-a83b-beb73a57ab9a" />
+
+<img width="605" height="221" alt="Screenshot 2026-12-16 at 1 13 45 PM" src="https://github.com/user-attachments/assets/03c7b2e2-651a-4585-9d39-d9b5b8fb8303" />
+
+_______
+
+**Root Cause Analysis**
+
+Confirmed: During troubleshooting, $connections did not consistently contain the expected four-record collection. Reimporting the saved CSV into an array restored all four records.
+
+Not conclusively established: The exact command or action that changed the variable's contents, the initial null PID error, and the earlier incorrect Idle values. Their symptoms were corrected, but the available evidence does not prove a single underlying cause.
+
+______
+
+**Final Verification**
+
+The successful execution displayed:
+
+Imported connections: 4
+Report rows: 4
+
+The report identified three distinct process names across four connection records:
+
+MpDefenderCoreService
+
+svchost
+
+StartMenuExperienceHost
+
+The output showed remote addresses, remote ports, PIDs, and process names in a consistent table.
+
+Limitation: The script compares saved network records with currently running processes. Because Windows may terminate processes and reuse PIDs, historical process ownership cannot be established conclusively using this method alone. Fresh evidence collection and additional correlation data are recommended.
+
+______
+
+**Lessons Learned**
+
+The investigation reinforced how to verify PowerShell variable contents, distinguish arrays from individual objects, inspect pipeline data, handle unsuccessful process lookups, and validate output against its original evidence.
+
+It also demonstrated an essential SOC troubleshooting principle: verify the data supplied to an investigative command before assuming the command itself is malfunctioning.
+
+______
+
+
+Screenshot - Network-Collection
+
+Demonstrates successful collection of established TCP connections using the Save-NetworkEvidence PowerShell function.
+
+<img width="1157" height="130" alt="Screenshot 2026-12-21 at 9 31 46 AM" src="https://github.com/user-attachments/assets/f6b7e3d6-f939-4292-b1ad-92a55de87bbb" />
+
+
+_____
+
+lesson1.5-connection-validation.png
+
+ 16 duplicate 
+ TCP connection records with local ports, remote IPs, remote ports, and owning PIDs.
+
+<img width="1239" height="423" alt="Screenshot 2026-12-21 at 9 36 31 AM" src="https://github.com/user-attachments/assets/33967232-e2d7-4efb-b1fb-8e2808944fcc" />
+ 
+<img width="662" height="379" alt="Screenshot 2026-12-21 at 9 36 59 AM" src="https://github.com/user-attachments/assets/c355e228-37f4-4216-a32c-b3114c58d9c4" />
+
+________
+
+lesson1.5-final-verification.png
+
+Displays the corrected 16-row network-to-process correlation report, including populated RemotePort values and process names.
+
+
+<img width="1277" height="443" alt="Screenshot 2026-12-21 at 9 38 07 AM" src="https://github.com/user-attachments/assets/b6e3bf40-903e-413a-9b9b-6d4b41f0938c" />
+
+<img width="851" height="366" alt="Screenshot 2026-12-21 at 9 38 20 AM" src="https://github.com/user-attachments/assets/a6c355b6-7b2e-45d9-9a74-28ed09d8c6f4" />
+
+______
+
+
+lesson1.5-export-verification.png
+
+Verified the successful export of the PowerShell network-to-process correlation report to a CSV file. Used `Test-Path` to confirm the file exists and `Import-Csv` to validate that all 16 network connection records were saved. Resolved a filename mismatch that initially caused file verification to fail.
+
+<img width="1216" height="40" alt="Screenshot 2026-12-21 at 10 06 19 AM" src="https://github.com/user-attachments/assets/c9ed1740-f0c4-4a52-8f16-53ee9a20fbd1" />
+
+<img width="1210" height="69" alt="Screenshot 2026-12-21 at 10 06 38 AM" src="https://github.com/user-attachments/assets/8ab6a214-4058-4cfc-8829-56f80b88f707" />
+
+
 
