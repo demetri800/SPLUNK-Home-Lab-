@@ -585,7 +585,7 @@ It also demonstrated an essential SOC troubleshooting principle: verify the data
 ______
 
 
-Screenshot - Network-Collection
+**Screenshot - Network-Collection**
 
 Demonstrates successful collection of established TCP connections using the Save-NetworkEvidence PowerShell function.
 
@@ -594,7 +594,7 @@ Demonstrates successful collection of established TCP connections using the Save
 
 _____
 
-lesson1.5-connection-validation.png
+**Screenshot - lesson1.5-connection-validation.png**
 
  16 duplicate 
  TCP connection records with local ports, remote IPs, remote ports, and owning PIDs.
@@ -605,7 +605,7 @@ lesson1.5-connection-validation.png
 
 ________
 
-lesson1.5-final-verification.png
+**Screenshot - lesson1.5-final-verification.png**
 
 Displays the corrected 16-row network-to-process correlation report, including populated RemotePort values and process names.
 
@@ -617,7 +617,7 @@ Displays the corrected 16-row network-to-process correlation report, including p
 ______
 
 
-lesson1.5-export-verification.png
+**Screenshot - lesson1.5-export-verification.png**
 
 Verified the successful export of the PowerShell network-to-process correlation report to a CSV file. Used `Test-Path` to confirm the file exists and `Import-Csv` to validate that all 16 network connection records were saved. Resolved a filename mismatch that initially caused file verification to fail.
 
@@ -626,4 +626,11 @@ Verified the successful export of the PowerShell network-to-process correlation 
 <img width="1210" height="69" alt="Screenshot 2026-12-21 at 10 06 38 AM" src="https://github.com/user-attachments/assets/8ab6a214-4058-4cfc-8829-56f80b88f707" />
 
 
+_______
+
+Screenshot - Saved-Script Execution 
+
+Developed and executed Correlate-NetworkEvidence.ps1 to automate the analysis of collected network evidence. The script correlates TCP connections with Windows process information, handles unsuccessful process lookups, and generates a structured investigation report containing 16 connection records.
+
+<img width="848" height="440" alt="Screenshot 2026-12-21 at 1 04 51 PM" src="https://github.com/user-attachments/assets/30102cf2-ceb9-4afa-a24e-1302d3b31668" />
 
