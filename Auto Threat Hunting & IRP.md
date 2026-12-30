@@ -607,7 +607,11 @@ ________
 
 **Screenshot - lesson1.5-final-verification.png**
 
+_______
+
 Displays the corrected 16-row network-to-process correlation report, including populated RemotePort values and process names.
+
+_______
 
 
 <img width="1277" height="443" alt="Screenshot 2026-12-21 at 9 38 07 AM" src="https://github.com/user-attachments/assets/b6e3bf40-903e-413a-9b9b-6d4b41f0938c" />
@@ -619,10 +623,14 @@ ______
 
 **Screenshot - lesson1.5-export-verification.png**
 
+______
+
 Verified the successful export of the PowerShell network-to-process correlation report to a CSV file. Used `Test-Path` to confirm the file exists and `Import-Csv` to validate that all 16 network connection records were saved. Resolved a filename mismatch that initially caused file verification to fail.
 
-<img width="1216" height="40" alt="Screenshot 2026-12-21 at 10 06 19 AM" src="https://github.com/user-attachments/assets/c9ed1740-f0c4-4a52-8f16-53ee9a20fbd1" />
+______
 
+<img width="1216" height="40" alt="Screenshot 2026-12-21 at 10 06 19 AM" src="https://github.com/user-attachments/assets/c9ed1740-f0c4-4a52-8f16-53ee9a20fbd1" />
+______
 <img width="1210" height="69" alt="Screenshot 2026-12-21 at 10 06 38 AM" src="https://github.com/user-attachments/assets/8ab6a214-4058-4cfc-8829-56f80b88f707" />
 
 
@@ -631,6 +639,8 @@ _______
 Screenshot - Saved-Script Execution 
 
 Developed and executed Correlate-NetworkEvidence.ps1 to automate the analysis of collected network evidence. The script correlates TCP connections with Windows process information, handles unsuccessful process lookups, and generates a structured investigation report containing 16 connection records.
+
+______
 
 <img width="848" height="440" alt="Screenshot 2026-12-21 at 1 04 51 PM" src="https://github.com/user-attachments/assets/30102cf2-ceb9-4afa-a24e-1302d3b31668" />
 
@@ -648,12 +658,19 @@ _____
 
 Determine the IP addresses of the Kali Linux and Windows 11 VMs and understand how they're connected and establish which systems belong to my authorized lab environment.
 
+_____
+
 **Stage #2 Screenshot 1: Network Connectivity**
+
+______
 
 <img width="581" height="96" alt="Screenshot 2026-12-29 at 9 10 46 PM" src="https://github.com/user-attachments/assets/192ef7ed-a84f-4f06-be73-24b015319bf6" />
 
+______
+
 <img width="769" height="220" alt="Screenshot 2026-12-29 at 9 12 43 PM" src="https://github.com/user-attachments/assets/dd8de468-de55-4929-996b-c6966e803a06" />
 
+_____
 
 Description: 
 
@@ -668,4 +685,36 @@ Description:
 Performed targeted Nmap host discovery against the Windows 11 virtual machine from Kali Linux, using ICMP probes to verify target availability within the authorized cybersecurity lab network.
 
 
+
+**Stage #2 Screenshot 3: TCP-Port-Scan**
+_____
+
+<img width="633" height="250" alt="Screenshot 2026-12-30 at 2 51 56 PM" src="https://github.com/user-attachments/assets/779091e0-e15b-41db-b2a1-67cab5843756" />
+
+______
+
+Description:
+
+Conducted a targeted TCP SYN scan against the Windows 11 lab endpoint to assess common Windows service ports, examine their states, and evaluate network exposure from Kali Linux.
+
+**Stage #2 Screenshot 4: Process-Identification**
+
+<img width="817" height="402" alt="Screenshot 2026-12-30 at 3 32 07 PM" src="https://github.com/user-attachments/assets/a4c2685a-d338-4cb1-b979-9c9384cdd766" />
+
+Description:
+
+Investigated the process associated with a listening Windows TCP endpoint by retrieving its PID, process name, and start time using PowerShell. Collected process metadata to support service identification and network exposure analysis.
+
+
+**Stage #2 Screenshot 5: Service-Identification**
+
+______
+
+<img width="597" height="219" alt="Screenshot 2026-12-30 at 4 11 19 PM" src="https://github.com/user-attachments/assets/f74b8e95-53d4-4874-a207-f6a0a0cbdb37" />
+
+_____
+
+Description:
+
+Investigated Windows services associated with a TCP listening process using PowerShell and CIM. Correlated service names, operational states, and process IDs to support endpoint service identification.
 
