@@ -650,12 +650,22 @@ Determine the IP addresses of the Kali Linux and Windows 11 VMs and understand h
 
 **Stage #2 Screenshot 1: Network Connectivity**
 
-Description: 
-
-
-
 <img width="581" height="96" alt="Screenshot 2026-12-29 at 9 10 46 PM" src="https://github.com/user-attachments/assets/192ef7ed-a84f-4f06-be73-24b015319bf6" />
 
 <img width="769" height="220" alt="Screenshot 2026-12-29 at 9 12 43 PM" src="https://github.com/user-attachments/assets/dd8de468-de55-4929-996b-c6966e803a06" />
+
+
+Description: 
+
+Successfully established and verified network connectivity between Kali Linux (192.168.64.7) and Windows 11 (192.168.64.9) using ICMP echo requests. Confirmed that both virtual machines can communicate within the 192.168.64.0/24 subnet, establishing a functional network environment for upcoming Nmap scans, traffic analysis, and security investigations.
+
+**Stage #2 Screenshot 2: nmap-host-discovery**
+
+<img width="620" height="246" alt="Screenshot 2026-12-29 at 10 05 46 PM" src="https://github.com/user-attachments/assets/328ed8cb-9097-466d-bb85-8ceb23f33bad" />
+
+Description:
+
+Performed targeted Nmap host discovery against the Windows 11 virtual machine from Kali Linux, using ICMP probes to verify target availability within the authorized cybersecurity lab network.
+
 
 
