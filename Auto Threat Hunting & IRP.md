@@ -634,3 +634,28 @@ Developed and executed Correlate-NetworkEvidence.ps1 to automate the analysis of
 
 <img width="848" height="440" alt="Screenshot 2026-12-21 at 1 04 51 PM" src="https://github.com/user-attachments/assets/30102cf2-ceb9-4afa-a24e-1302d3b31668" />
 
+
+## Stage 2 — Kali Linux & Networking Proficiency
+
+This stage focuses on understanding network activity from an attacker's and SOC analyst's perspectives.
+_____
+
+**Lesson 2.1 — Identify your lab network**
+
+_____
+
+**Objective:**
+
+Determine the IP addresses of the Kali Linux and Windows 11 VMs and understand how they're connected and establish which systems belong to my authorized lab environment.
+
+**Stage #2 Screenshot 1: Network Connectivity**
+
+Description: 
+
+
+
+<img width="581" height="96" alt="Screenshot 2026-12-29 at 9 10 46 PM" src="https://github.com/user-attachments/assets/192ef7ed-a84f-4f06-be73-24b015319bf6" />
+
+<img width="769" height="220" alt="Screenshot 2026-12-29 at 9 12 43 PM" src="https://github.com/user-attachments/assets/dd8de468-de55-4929-996b-c6966e803a06" />
+
+
